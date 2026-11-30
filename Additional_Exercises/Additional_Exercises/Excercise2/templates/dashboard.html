@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+{% if current_user.image_filename %}
+<img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" alt="Profile Picture" width="150">
+{% else %}
+<p>No profile picture uploaded.</p>
+{% endif %}
+<h3>{{ current_user.display_name }}</h3>
+<p>{{ current_user.email }}</p>
+{% endblock %}
